@@ -1,0 +1,73 @@
+<div class="suggestions-container">
+  <h1>Suggestions List</h1>
+
+  <!-- Barre de recherche -->
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search for a suggestion"
+      class="search-input"
+      [(ngModel)]="searchText">
+  </div>
+
+  <!-- Liste des suggestions -->
+  <div class="suggestions-list">
+    <div
+      class="suggestion-card"
+      *ngFor="let suggestion of filteredSuggestions()">
+
+      <!-- Titre -->
+      <h3 class="suggestion-title">{{ suggestion.title }}</h3>
+
+      <!-- Catégorie & Date -->
+      <div class="suggestion-meta">
+        <span class="suggestion-category">{{ suggestion.category }}</span>
+        <span class="suggestion-date">{{ suggestion.date | date:'mediumDate' }}</span>
+      </div>
+
+      <!-- Description -->
+      <p class="suggestion-description">
+        {{ suggestion.description }}
+      </p>
+
+      <!-- Statut -->
+      <div class="suggestion-status">
+        <span
+          class="status-badge"
+          [ngClass]="{
+            'status-en-attente': suggestion.status === 'en_attente',
+            'status-acceptee': suggestion.status === 'acceptee',
+            'status-refusee': suggestion.status === 'refusee'
+          }">
+          {{ getStatusLabel(suggestion.status) }}
+        </span>
+      </div>
+
+      <!-- Boutons d'action (cachés si refusé)-->
+      <div class="action-buttons" *ngIf="suggestion.status !== 'refusee'">
+
+        <!-- Like -->
+        <button class="like-button" (click)="addLike(suggestion)">
+          <span>👍</span> Like ({{ suggestion.likes }})
+        </button>
+
+        <!-- Favoris -->
+        <button
+          class="favorite-button"
+          [class.favorited]="isFavorite(suggestion)"
+          (click)="toggleFavorite(suggestion)">
+          <span>⭐</span>
+          {{ isFavorite(suggestion) ? 'Retirer' : 'Favori' }}
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Aucun résultat -->
+  <div class="no-results" *ngIf="filteredSuggestions().length === 0">
+    <p>Aucune suggestion trouvée.</p>
+  </div>
+
+</div>
